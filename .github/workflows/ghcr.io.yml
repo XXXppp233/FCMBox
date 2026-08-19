@@ -31,6 +31,9 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Get Current Date
+        id: date
+        run: echo "today=$(date -u +'%Y.%m.%d')" >> $GITHUB_OUTPUT
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
@@ -39,4 +42,4 @@ jobs:
           push: true
           tags: |
             ghcr.io/${{ env.REPO_LC }}/fcmcronjob:latest
-            ghcr.io/${{ env.REPO_LC }}/fcmcronjob:${{ github.ref_name }}
+            ghcr.io/${{ env.REPO_LC }}/fcmcronjob:${{ steps.date.outputs.today }}
